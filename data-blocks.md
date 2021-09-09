@@ -20,13 +20,15 @@ Some of the data block locations have a common meaning across all devices, signa
 |   | EEPROM_PIN2 | 2nd h/w pin |
 | 6 | EEPROM_PARAM2 | parameter 2 |
 |   | EEPROM_PIN3 | 3rd h/w pin |
-| 7 | EEPROM_TTR | default update timer (see [[timer values|timers]] ) |
+| 7 | EEPROM_TTR | default update timer |
 |   | EEPROM_PARAM3 | parameter 3 |
 |   | EEPROM_PIN4 | 4th h/w pin |
 | 8 | EEPROM_BLOCK_TYPE | device type etc. |
 | 9 | EEPROM_SOURCE | where to get output value |
 |   | EEPROM_VALUE | default value |
 |   | EEPROM_PARAM4 | parameter 4 |
+
+For further information on the format of timers see [timer values|timers]].
 
 Apart from the TAG locations, and location 8, the block type, which are used the same way in all blocks, each type of block will typically use the other values in fixed ways:
 
