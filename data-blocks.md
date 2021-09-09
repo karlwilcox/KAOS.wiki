@@ -34,31 +34,31 @@ Apart from the TAG locations, and location 8, the block type, which are used the
 
 Typically these will use the locations as follows:
 
-4 - EEPROM_PIN1 - the pin the device is connected to
-5 - EEPROM_PARAM1 - how the device should use the value provided by the source
-6 - EEPROM_PARAM2 - (as above)
-7 - EEPROM_TTR - the time between updates of this device
-9 - (not used)
+* 4 - EEPROM_PIN1 - the pin the device is connected to
+* 5 - EEPROM_PARAM1 - how the device should use the value provided by the source
+* 6 - EEPROM_PARAM2 - (as above)
+* 7 - EEPROM_TTR - the time between updates of this device
+* 9 - (not used)
 
 ### Signal Generators
 
 Typically these will use the locations as follows:
 
-4 - EEPROM_PARAM0 - type of signal generator (flicker, wave etc.)
-5 - EEPROM_PARAM1 - parameter values (wave length etc.)
-6 - EEPROM_PARAM2 - as above
-7 - EEPROM_TTR - time between updates for this signal
-9 - EEPROM_PARAM4 - (sometimes) additional parameter or starting value
+* 4 - EEPROM_PARAM0 - type of signal generator (flicker, wave etc.)
+* 5 - EEPROM_PARAM1 - parameter values (wave length etc.)
+* 6 - EEPROM_PARAM2 - as above
+* 7 - EEPROM_TTR - time between updates for this signal
+* 9 - EEPROM_PARAM4 - (sometimes) additional parameter or starting value
 
 ### Connectors
 
 Connectors combine the output of 2 other sources using various operations (and / or, sum, max/min) and the locations are used as follows:
 
-4 - EEPROM_PARAM0 - type of operation
-5 - EEPROM_PARAM1 - address of data block for the first output
-6 - EEPROM_PARAM2 - address of data block for the second output
-7 - EEPROM_TTR - time between updates for this connector
-9 - EEPROM_PARAM4 - initial value for this output
+* 4 - EEPROM_PARAM0 - type of operation
+* 5 - EEPROM_PARAM1 - address of data block for the first output
+* 6 - EEPROM_PARAM2 - address of data block for the second output
+* 7 - EEPROM_TTR - time between updates for this connector
+* 9 - EEPROM_PARAM4 - initial value for this output
 
 ## RAM Data Block Layout
 
