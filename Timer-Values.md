@@ -1,6 +1,6 @@
 # Storing Time Values
 
-Typically when we think about timings in Arduinos for light control etc. we think about the unsigned long values returned by the millis() function. Whilst this is very accurate it takes up 4 bytes of RAM - it is also spuriously precise in many instances: if we want to time something over a period of, say, 5 seconds does it actually matter is _exactly_ 5,000 milliseconds, or is 5.1 seconds sufficient? Similarly, over a period of 10 minutes does it matter if the actual time elapsed is 61 seconds?
+Typically when we think about timings in Arduinos for light control etc. we think about the unsigned long values returned by the millis() function. Whilst this is very accurate it takes up 4 bytes of RAM - it is also spuriously precise in many instances: do we really need to time something over 4950 milliseconds, or is it sufficient to just use 5s? Similarly, is there value in timing something to happen every 5 minutes and 5 seconds, or is it sufficient to use 5 minutes instead? Will those watching our blinky lights actually be aware of these differences?
 
 To take advantage of this unnecessary level of precision we can encode time values into two parts, and combine those into a single byte.
 
