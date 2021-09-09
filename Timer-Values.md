@@ -22,7 +22,7 @@ Hence we can describe the following ranges of time:
 | 1s | 63s (1 min) | 1s |
 | 10s | 620s (10.33 mins) | 10s |
 
-Hence, using a single byte we can describe a range of times from 20ms to ten minutes! This should be plenty for the purposes of pretty link linking (and for longer intervals we can use time of day values)
+Hence, using a single byte we can describe a range of times from 20ms to ten minutes! This should be plenty for the purposes of pretty light linking (and for longer intervals we can use time of day values)
 
 The sharp eyed will notice a couple of points - we don't seem to have used value 0b11111111 (which would be 630 seconds) are there are 4 redundant values 0b00000000, 0b01000000, 0b10000000, and 0b11000000, all of which appear to mean "zero" or no time.
 
