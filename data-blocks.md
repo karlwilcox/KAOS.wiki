@@ -12,24 +12,18 @@ Some of the data block locations have a common meaning across all devices, signa
 | 1 | | |
 | 2 | | |
 | 3 | | |
-|--------------|------|---------|
 | 4 | EEPROM_PIN1 | H/W pinout |
 |   | EEPROM_PARAM0 | parameter 0 |
-|--------------|------|---------|
 | 5 | EEPROM_PARAM1 | parameter 1 |
 |   | EEPROM_PIN2 | 2nd h/w pin |
-|--------------|------|---------|
 | 6 | EEPROM_PARAM2 | parameter 2 |
 |   | EEPROM_PIN3 | 3rd h/w pin |
-|--------------|------|---------|
 | 7 | EEPROM_TTR | default timer |
 |   | EEPROM_PARAM3 | parameter 3 |
 |   | EEPROM_PIN4 | 4th h/w pin |
-|--------------|------|---------|
 | 8 | EEPROM_BLOCK_TYPE | device type etc. |
-|--------------|------|---------|
 | 9 | EEPROM_SOURCE | where to get output value |
 |   | EEPROM_VALUE | default value |
 |   | EEPROM_PARAM4 | parameter 4 |
-|--------------|------|---------|
+
 
