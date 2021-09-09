@@ -32,4 +32,6 @@ We have decided to give special meanings to all of these:
 
 The 4 appararently redundant values we define as having the special meaning CHOOSE A RANDOM (non-zero) VALUE for the remaining bits. This 0b00000000 will actually give us a random time between 10ms and 1260ms. Similarly 0b01000000 will give us a random time period between 100ms and 6.3s. We are just making use of otherwise wasted values here, if you want more control over upper and lower timer values you can scale the output value from a random analog signal generator.
 
+Finally, we should also note that there is a certain degree of overlap between these ranges, especially at the lower end. Indeed, a time of 1 second can be encoded as any of 50 * 10ms, 10 * 100ms or 1 * 1s. Whilst it might seem to make sense to put the ranges "end-to-end" I feel this gives unncessary "jumps" in the granularity. We *do* need a wider range of times around the 1 second mark - flickering candles need to flicker on the order of tens of milliseconds, car indicators need to flash around once per second. We have plenty of scope here to get almost exactly the value we need at these shorter intervals. If you disagree, the ranges are easily changed by modifying the #define statements in the code.
+
  
