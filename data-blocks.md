@@ -28,7 +28,7 @@ Some of the data block locations have a common meaning across all devices, signa
 |   | EEPROM_VALUE | default value |
 |   | EEPROM_PARAM4 | parameter 4 |
 
-For further information on the format of timers see [timer values|timers]].
+For further information on the format of timers see [[timer values|timers]].
 
 Apart from the TAG locations, and location 8, the block type, which are used the same way in all blocks, each type of block will typically use the other values in fixed ways:
 
