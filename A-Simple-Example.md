@@ -4,6 +4,8 @@ So let’s get started with the classic blinking LED demo, but KAOS style…
 
 ## EEPROM Data Content 
 
+### The LED Hardware
+
 The zeroth block of EEPROM data is reserved for the system, so we will start our hardware description at block. Using the serial monitor (described elsewhere) populate block 1 as follows:
 
 The first four bytes are treated as printable ASCII characters and are used as the “tag”, or name for this device. You don’t have to use a tag, they are primarily to allow simpler remote control commands over the serial monitor, but they do help to keep track of things when viewing the EEPROM data.
@@ -16,3 +18,36 @@ A digital output device needs to have an output pin, and this is provided in byt
 
 We also need to know how often to update this device, which is given in byte 7. This is a TTR value, using a special format described here (TBD), but in this case represents an update every 100ms.
 
+Most importantly of all, is this device on or off? The answer to this question is controlled by the 3 remaining bytes:
+
+Byte 9 is the block number of a signal generator - we will be putting this into block 2, so we will put that value in for now.
+
+Bytes 5 & 6 can be used in combination to apply a condition to the value returned by the signal generator. This is described in more detail below, but for the moment we can just leave the default values of 255 in both bytes - this will be taken to mean "copy the value of the signal generator to the value of the digital output", which is a sensible default action.
+
+### The Signal Generator
+
+Now we will turn our attention to block 2, which we will use to describe our signal generator. From the list of available signal generators we see that there is one called ACTION_FLASH, which sounds like just what we need. We will populate the bytes of the block as follows:
+
+Bytes 0 to 3 are readable text used as the tag, so let's call this block FL1S to remind us that it is 1 second on / 1 second off flash.
+
+As always, byte 8 is the data block type, so we will set its value to "ACTION_FLASH". Looking at the instructions for this signal generator we see that byte 4 is the time that the signal is "ON" (or 1) and byte 5 is the time that the signal is "OFF" (or 0). Since these are time values they are encoded using the TTR format {add link}, in this case we want both of them to be 1 second so we can use 0b01000001 or decimal 65 for both of them.
+
+The other bytes are unused and can be left at their default values.
+
+And that's it! We can press the reset button and watch our LED flash away!
+
+Now that may seem a long winded way to implement something that could be done in 10 lines of code, but consider how simple it is now to expand or modify this - without changing or adding a single line of code!
+
+# Adding to the Basics
+
+Want to change the flash period? Change the EEPROM values in block 2, bytes 4 & 5. And don't forget the on / off periods do not have to be equal, we have complete control over them from 200ms(*) to 10 minutes for each independently!
+
+(*) see discussion on relative update rates elsewhere
+
+Want to add a second LED flashing at the same rate? Add a new block, 3 identical to block 1 but with a different tag name.
+
+Want to make this second LED flash in the _opposite_ sense to the first? Set byte 4 of block 3 to NOT_EQUAL and byte 5 to 1. Now this second LED will light up when the output of the ACTION_FLASH signal generator is not(1), i.e. when it is OFF, and hence we have alternate flashing LEDs!
+
+For completeness, the EEPROM data for the final stage is shown below.
+
+Again, yes, we could have done all this in code, but we have accomplished these things without modifying a single line of code, just be changing values in the EEPROM, and there are many other effects that can be created with equal ease!
