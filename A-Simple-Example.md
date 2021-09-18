@@ -4,9 +4,21 @@ So let’s get started with the classic blinking LED demo, but KAOS style…
 
 ## EEPROM Data Content 
 
+
+
 ### The LED Hardware
 
-The zeroth block of EEPROM data is reserved for the system, so we will start our hardware description at block. Using the serial monitor (described elsewhere) populate block 1 as follows:
+The zeroth block of EEPROM data is reserved for the system, so we will start our hardware description at block 1. Using the serial monitor (described elsewhere) populate block 1 as follows:
+
+| Actual Offset | Offset Name | Value | Value Name | Meaning |
+|===============|===================|=======|=========|===|
+| 0 - 3 | EEPROM_OFFSET_TAG | "LED1" | n/a | Tag |
+| 4 | EEPROM_PIN1 | 13 | n/a | h/w address of output pin |
+| 5 | EEPROM_PARAM1 | 0 | COPY_VALUE | Operator on source value |
+| 6 | (not used) | 255 | (EEPROM_DEFAULT) | |
+| 7 | EEPROM_RUNTIME | 65 | TTR_100ms | update rate for this device |
+| 8 | EEPROM_BLOCK_TYPE | 1 | DEVICE_DIGITAL_OUTPUT | type of block (a device) |
+| 9 | EEPROM_SOURCE | 2 | (block number) | Location of source value |
 
 The first four bytes are treated as printable ASCII characters and are used as the “tag”, or name for this device. You don’t have to use a tag, they are primarily to allow simpler remote control commands over the serial monitor, but they do help to keep track of things when viewing the EEPROM data.
 
