@@ -42,7 +42,7 @@ Now we will turn our attention to block 2, which we will use to describe our sig
 
 | Actual Offset | Offset Name | Value | Value Name | Meaning |
 |---------------|-------------|-------|------------|---------|
-| 0 - 3 | EEPROM_OFFSET_TAG | "FL1S" | n/a | Tag |
+| 0 - 3 | EEPROM_OFFSET_TAG | "FLSH" | n/a | Tag |
 | 4 | EEPROM_PARAM0 | 69 | (none) | Time period the device is on (500ms) |
 | 5 | EEPROM_PARAM1 | 69 | (none) | Time period the device is off (500ms) |
 | 6 | (not used) | 255 | (EEPROM_DEFAULT) | |
@@ -50,7 +50,7 @@ Now we will turn our attention to block 2, which we will use to describe our sig
 | 8 | EEPROM_BLOCK_TYPE | 10 | ACTION_ON_OFF_TIMER | block type (sig-gen) |
 | 9 | (not used) | 255 | (EEPROM_DEFAULT) | |
 
-Bytes 0 to 3 are readable text used as the tag, so let's call this block FL1S to remind us that it is 1 second on / 1 second off flash.
+Bytes 0 to 3 are readable text used as the tag, so let's call this block FLSH to remind us that it is 0.5 second on / 0.5 second off flash.
 
 As always, byte 8 is the data block type, so we will set its value to "ACTION_FLASH". Looking at the instructions for this signal generator we see that byte 4 is the time that the signal is "ON" (or 1) and byte 5 is the time that the signal is "OFF" (or 0). Since these are time values they are encoded using the TTR format {add link}, in this case we want both of them to be 0.5 seconds so we can use 0b01000101 or decimal 69 for both of them.
 
@@ -66,10 +66,17 @@ Want to change the flash period? Change the EEPROM values in block 2, bytes 4 & 
 
 (*) see discussion on relative update rates elsewhere
 
-Want to add a second LED flashing at the same rate? Add a new block, 3 identical to block 1 but with a different tag name.
+Want to add a second LED flashing at the same rate? Add a new block, 3 identical to block 1 but with a different tag name and a different pin value (e.g. 14) - attach an LED to this pin.
 
-Want to make this second LED flash in the _opposite_ sense to the first? Set byte 4 of block 3 to NOT_EQUAL and byte 5 to 1. Now this second LED will light up when the output of the ACTION_FLASH signal generator is not(1), i.e. when it is OFF, and hence we have alternate flashing LEDs!
+Want to make this second LED flash in the _opposite_ sense to the first? Set byte 4 of block 3 to NOT_EQUAL (magic number 7) and byte 5 to 1. Now this second LED will light up when the output of the ACTION_ON_OFF_TIMER signal generator is not(1), i.e. when it is OFF, and hence we have alternate flashing LEDs!
 
 For completeness, the EEPROM data for the final stage is shown below.
+
+| Block no. | (0-3) |  4 | 5  |  6 | 7  |  8 | 9  | Notes |
+|-----------|-------|----|----|----|----|----|----|-------|
+| 0         | n/a   |    |    |    |    |    |    | Reserved for system |
+| 1         | LED1  | 13 | 0  |255 | 65 | 1  | 2  | LED flashing with block 2 value |
+| 2         | FLS1  | 69 | 69 | 255 | 255 | 10 | 255 | 0.5s on/off signal generator |
+| 3         | LED2  | 14 | 7  | 1 | 65 | 1  | 2  | LED flashing opposite block 2 value |
 
 Again, yes, we could have done all this in code, but we have accomplished these things without modifying a single line of code, just be changing values in the EEPROM, and there are many other effects that can be created with equal ease!
