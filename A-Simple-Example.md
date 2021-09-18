@@ -11,7 +11,7 @@ So let’s get started with the classic blinking LED demo, but KAOS style…
 The zeroth block of EEPROM data is reserved for the system, so we will start our hardware description at block 1. Using the serial monitor (described elsewhere) populate block 1 as follows:
 
 | Actual Offset | Offset Name | Value | Value Name | Meaning |
-|===============|===================|=======|=========|===|
+|---------------|-------------|-------|------------|---------|
 | 0 - 3 | EEPROM_OFFSET_TAG | "LED1" | n/a | Tag |
 | 4 | EEPROM_PIN1 | 13 | n/a | h/w address of output pin |
 | 5 | EEPROM_PARAM1 | 0 | COPY_VALUE | Operator on source value |
