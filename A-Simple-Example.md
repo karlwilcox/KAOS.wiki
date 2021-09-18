@@ -40,9 +40,19 @@ Bytes 5 & 6 can be used in combination to apply a condition to the value returne
 
 Now we will turn our attention to block 2, which we will use to describe our signal generator. From the list of available signal generators we see that there is one called ACTION_FLASH, which sounds like just what we need. We will populate the bytes of the block as follows:
 
+| Actual Offset | Offset Name | Value | Value Name | Meaning |
+|---------------|-------------|-------|------------|---------|
+| 0 - 3 | EEPROM_OFFSET_TAG | "FL1S" | n/a | Tag |
+| 4 | EEPROM_PARAM0 | 69 | (none) | Time period the device is on (500ms) |
+| 5 | EEPROM_PARAM1 | 69 | (none) | Time period the device is off (500ms) |
+| 6 | (not used) | 255 | (EEPROM_DEFAULT) | |
+| 7 | (not used) | 255 | (EEPROM_DEFAULT) | |
+| 8 | EEPROM_BLOCK_TYPE | 10 | ACTION_ON_OFF_TIMER | block type (sig-gen) |
+| 9 | (not used) | 255 | (EEPROM_DEFAULT) | |
+
 Bytes 0 to 3 are readable text used as the tag, so let's call this block FL1S to remind us that it is 1 second on / 1 second off flash.
 
-As always, byte 8 is the data block type, so we will set its value to "ACTION_FLASH". Looking at the instructions for this signal generator we see that byte 4 is the time that the signal is "ON" (or 1) and byte 5 is the time that the signal is "OFF" (or 0). Since these are time values they are encoded using the TTR format {add link}, in this case we want both of them to be 1 second so we can use 0b01000001 or decimal 65 for both of them.
+As always, byte 8 is the data block type, so we will set its value to "ACTION_FLASH". Looking at the instructions for this signal generator we see that byte 4 is the time that the signal is "ON" (or 1) and byte 5 is the time that the signal is "OFF" (or 0). Since these are time values they are encoded using the TTR format {add link}, in this case we want both of them to be 0.5 seconds so we can use 0b01000101 or decimal 69 for both of them.
 
 The other bytes are unused and can be left at their default values.
 
